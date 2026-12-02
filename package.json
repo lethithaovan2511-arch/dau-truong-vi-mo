@@ -1,0 +1,9 @@
+{
+  "name": "dau-truong-vi-mo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "8-team multiplayer macroeconomics case auction game",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
