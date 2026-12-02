@@ -312,7 +312,7 @@ async function handle(req, res) {
       const target = room.teams.find(t => t.id === body.teamId);
       if (!target?.answerSubmission || target.solved) return fail(409, 'Đội này chưa có lời giải cần chấm.');
       if (body.approved) { target.solved = true; target.balance += cases[target.caseId - 1].reward; target.answerSubmission = ''; target.feedback = 'Đã duyệt. Đội nhận vốn thưởng case.'; }
-      else { target.answerSubmission = ''; target.feedback = clean(body.feedback || 'Hãy bổ sung lập luận rồi nộp lại.', 300); }
+      else { target.answerSubmission = ''; target.answer = ''; target.feedback = clean(body.feedback || 'Hãy bổ sung lập luận rồi nộp lại.', 300); }
       if (room.teams.every(t => t.solved)) { room.phase = 'specialAuction'; room.specialLot = 0; room.specialBid = null; room.specialBidHistory = []; }
     }
     if (action === 'special-bid') {
