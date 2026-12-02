@@ -1,26 +1,26 @@
-# Đấu Trường Vĩ Mô
+# Macro Auction
 
-Web game nhiều người chơi theo hình thức đấu giá case và phân bổ vốn, dựa trên nội dung bài trình bày ECO205 về thị trường tiền tệ, lãi suất, chính sách tiền tệ và tài khóa, tổng cầu, số nhân chi tiêu, lấn át đầu tư, độ trễ chính sách và bộ ổn định tự động.
+An 8-team classroom game based on ECO205 topics: money markets, interest rates, monetary and fiscal policy, aggregate demand, the spending multiplier, crowding out, policy lags, and automatic stabilizers.
 
-## Chạy game
+## Run locally
 
-1. Cài Node.js 18 trở lên.
-2. Mở terminal tại thư mục dự án và chạy `npm start`.
-3. Mở `http://localhost:3000`; người tạo phòng gửi **mã phòng chung** cho mọi người.
-4. Người chơi nhập mã, tên và tự chọn một trong 8 đội. Nhiều thành viên có thể vào cùng một đội; cả đội chia sẻ ví và tiến độ.
-5. Quản trò bắt đầu khi cả 8 đội có ít nhất một thành viên.
+1. Install Node.js 18 or later.
+2. From this folder, run `npm start`.
+3. Open `http://localhost:3000` and create a room.
+4. Share the room code. Players choose a team; the first player names it and later players can join it.
+5. The host can start once all eight teams have at least one player.
 
-Để chơi qua mạng, máy chủ cần chạy trên máy mà các thành viên có thể truy cập; cùng Wi-Fi thì dùng địa chỉ IP LAN của máy chủ. Dữ liệu phòng được giữ trong bộ nhớ, nên khởi động lại máy chủ sẽ xóa phòng.
+The server stores rooms in memory. Restarting the service clears active rooms. Use nicknames; do not enter personal information.
 
-## Triển khai lên Render
+## Game flow
 
-Tệp `render.yaml` đã cấu hình web service miễn phí ở Singapore. Đưa mã nguồn lên một Git repository mà Render có thể đọc, kết nối repository với Render, rồi tạo Blueprint từ `render.yaml`. Web service sẽ công khai trên Internet; chỉ chia sẻ mã phòng với người chơi dự định tham gia. Dùng biệt danh thay cho tên thật. Gói miễn phí có thể ngủ khi không dùng, và các phòng đang chạy sẽ mất nếu máy chủ khởi động lại.
+1. Eight cases are auctioned in public ascending bids. Case content, difficulty, and reward stay hidden until the case auction is finished. Winning bids are deducted from the team wallet.
+2. Teams solve their case and submit to the host. Optional clues can be bought, but they are never required. An approved solution earns the case reward.
+3. Seven mystery effects are auctioned publicly. The effect names and transaction history stay hidden until the end. A team needs at least $100B to bid and can win only one effect.
+4. Effects are revealed privately to their winning teams as they are activated. Final balances and the effect transaction list appear at the end.
 
-## Vòng chơi
+Each team's balance stays private until the final leaderboard. The game uses fictional money and simplified classroom scenarios; it is not financial advice.
 
-1. Mỗi đội nhận một ngân quỹ ngẫu nhiên khác nhau. Tám case được đấu giá **công khai, tăng giá từng bước 10 tỷ**. Nội dung, độ khó và thưởng case được giấu tới khi phân xong. Tiền trúng giá được trừ khi quản trò chốt lô.
-2. Các thành viên trong đội cùng mua dữ kiện bằng ví chung, nộp lời giải và nhận vốn thưởng theo case khi được quản trò duyệt.
-3. Bảy vật phẩm đặc biệt được đấu giá công khai nhưng giấu hiệu ứng tới khi chốt đủ bảy lô. Đội cần có ít nhất 100 tỷ để tham gia.
-4. Hiệu ứng được mở và thực hiện lần lượt. Sau cùng công khai bảng tài sản; nhiều tiền nhất thắng.
+## Render deployment
 
-Số dư cá nhân của đội không hiển thị cho các đội khác. Chỉ thành viên cùng đội và quản trò thấy số tiền đó. Game chạy bằng Node.js thuần, không cần cài thư viện ngoài.
+`render.yaml` configures the free web service in Singapore. The live site is hosted at https://dau-truong-vi-mo-dawb.onrender.com. The free service may sleep while idle; active rooms can be lost when the service restarts.
