@@ -7,7 +7,7 @@ An 8-team classroom game based on ECO205 topics: money markets, interest rates, 
 1. Install Node.js 18 or later.
 2. From this folder, run `npm start`.
 3. Open `http://localhost:3000` and create a room.
-4. Share the room code. Players choose a team; the first player names it and later players can join it.
+4. Share the room code, the lobby QR code, or its join link. Players choose a team; the first player names it and later players can join it.
 5. The host can start once all eight teams have at least one player.
 
 The server stores rooms in memory. Restarting the service clears active rooms. Use nicknames; do not enter personal information.
@@ -19,7 +19,7 @@ The server stores rooms in memory. Restarting the service clears active rooms. U
 3. Seven mystery effects are auctioned publicly. The effect names and transaction history stay hidden until the end. A team needs at least $100B to bid and can win only one effect.
 4. Effects are revealed privately to their winning teams as they are activated. Final balances and the effect transaction list appear at the end.
 
-Each team's balance stays private until the final leaderboard. The game uses fictional money and simplified classroom scenarios; it is not financial advice.
+Each team sees its shared balance throughout the game; other teams cannot see it until the final leaderboard. The game uses fictional money and simplified classroom scenarios; it is not financial advice.
 
 ## Render deployment
 
