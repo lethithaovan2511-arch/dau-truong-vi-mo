@@ -26,7 +26,7 @@ const specialCards = [
   { title:'Wallet Swap', detail:'Swap your entire wallet with another team.' },
   { title:'Emergency Funding', detail:'Add $100B to your team wallet.' }
 ];
-const startingPurses = [650, 850, 1100, 1400, 1800, 2300, 2900, 3600];
+const startingPurses = [180, 220, 280, 350, 440, 550, 680, 820];
 
 const json = (res, status, data) => {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
@@ -53,6 +53,7 @@ function view(room, viewerId) {
   const specialRevealed = room.phase === 'final';
   const caseCurrent = room.phase === 'caseAuction' ? {
     lot: room.caseLot + 1, total: 8, eligibleCount: eligibleCaseTeams(room).length,
+    case: (({ title, difficulty, reward, icon, brief, task }) => ({ title, difficulty, reward, icon, brief, task }))(cases[room.caseLot]),
     currentBid: room.caseBid?.bid || 0,
     currentBidTeam: room.caseBid ? room.teams.find(t => t.id === room.caseBid.teamId)?.name : null,
     minimumNextBid: room.caseBid ? room.caseBid.bid + 10 : 10,

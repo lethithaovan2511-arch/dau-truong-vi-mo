@@ -14,12 +14,12 @@ The server stores rooms in memory. Restarting the service clears active rooms. U
 
 ## Game flow
 
-1. Eight cases are auctioned in public ascending bids. Case content, difficulty, and reward stay hidden until the case auction is finished. Winning bids are deducted from the team wallet.
+1. Eight cases are auctioned in public ascending bids. Everyone can read each case, difficulty, and reward before bidding. Winning bids are deducted from the team wallet.
 2. Teams solve their case and submit to the host. Optional clues can be bought, but they are never required. An approved solution earns the case reward.
 3. Seven mystery effects are auctioned publicly. The effect names and transaction history stay hidden until the end. A team needs at least $100B to bid and can win only one effect.
 4. Effects are revealed privately to their winning teams as they are activated. Final balances and the effect transaction list appear at the end.
 
-Each team sees its shared balance throughout the game; other teams cannot see it until the final leaderboard. The game uses fictional money and simplified classroom scenarios; it is not financial advice.
+Starting wallets are unequal and range from $180B to $820B. Each team sees its shared balance throughout the game; other teams cannot see it until the final leaderboard. The game uses fictional money and simplified classroom scenarios; it is not financial advice.
 
 ## Render deployment
 
